@@ -1,6 +1,7 @@
 import { useI18n } from '../../i18n'
 import type { MessageKey } from '../../i18n/en'
 import { navigate } from '../../lib/router'
+import type { AuthUser } from '../../features/auth/useAuth'
 import Logo from './Logo'
 
 export interface NavItem {
@@ -44,7 +45,13 @@ export function LanguageToggle() {
   )
 }
 
-export default function AppHeader({ active }: { active: string }) {
+export default function AppHeader({
+  active, user, onLogout,
+}: {
+  active: string
+  user: AuthUser | null
+  onLogout: () => void
+}) {
   const { t } = useI18n()
   return (
     <header className="s-header">
@@ -69,6 +76,23 @@ export default function AppHeader({ active }: { active: string }) {
         </nav>
 
         <LanguageToggle />
+
+        {user ? (
+          <div className="s-header__user">
+            <span className="s-header__mobile">+91 {user.mobileNumber}</span>
+            <button type="button" className="s-header__logout" onClick={onLogout}>
+              Sign out
+            </button>
+          </div>
+        ) : (
+          <a
+            href="/login"
+            onClick={onInternalLink('/login')}
+            className={`s-header__login-btn ${active === 'login' ? 'is-active' : ''}`}
+          >
+            Sign in
+          </a>
+        )}
       </div>
     </header>
   )

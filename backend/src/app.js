@@ -10,6 +10,7 @@ import { isRedisReady } from './config/redis.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
 import profileRoutes from './routes/profileRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 import { getScheme, listSchemes, loadSchemes, profileFieldGuide } from './services/schemeService.js';
 import { errorResponse, successResponse } from './utils/response.js';
 
@@ -60,6 +61,9 @@ app.get('/api/health/db', async (req, res) => {
 // --- Auth and profile (login with OTP, 7 profile cards) -----------------------
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
+
+// --- AI Chat (Sarthi assistant) -----------------------------------------------
+app.use('/api/chat', chatRoutes);
 
 // --- Schemes (read-only, same data as the website) ---------------------------
 app.get('/api/schemes', (req, res) => {

@@ -102,6 +102,59 @@
   color: var(--s-saffron);
 }
 
+/* Login button & signed-in state */
+.s-header__login-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--s-saffron);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.s-header__login-btn:hover { background: var(--s-saffron-hover); }
+
+.s-header__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.s-header__mobile {
+  font-size: 13px;
+  color: var(--s-ink-2);
+  font-weight: 500;
+}
+
+.s-header__logout {
+  background: none;
+  border: 1.5px solid var(--s-line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: var(--s-font);
+  color: var(--s-ink-2);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.s-header__logout:hover {
+  border-color: var(--s-saffron);
+  color: var(--s-saffron);
+}
+
+@media (max-width: 600px) {
+  .s-header__mobile { display: none; }
+  .s-header__login-btn { padding: 0 14px; font-size: 13px; }
+}
+
 .s-lang__icon {
   display: inline-grid;
   place-items: center;
